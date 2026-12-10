@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UniSync | Distributed Student Information System</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#172238;--line:#26334d;--text:#e8eef9;--muted:#91a0b9;--blue:#65a8ff;--cyan:#55d6d0;--green:#45d49a;--yellow:#f4c56a;--red:#ff737d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#1b2942;color:var(--text);padding:9px 13px;border-radius:8px}button:hover{border-color:var(--blue);background:#223653}.primary{background:#2563c7;border-color:#3678d9}.danger{background:#49232d;border-color:#74323f}.success{background:#153b35;border-color:#246657}
+.app{display:grid;grid-template-columns:235px 1fr;min-height:100vh}.sidebar{background:#0e1628;border-right:1px solid var(--line);padding:22px 15px;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3684ed,#43d5c4);display:grid;place-items:center;color:#061326;font-weight:900;font-size:18px}.brand strong{font-size:17px;letter-spacing:.3px}.brand small{display:block;color:var(--muted);font-size:11px}.navlabel{font-size:10px;color:#697b98;letter-spacing:1.4px;padding:0 10px;margin-bottom:-12px}.nav{display:grid;gap:5px}.nav button{background:transparent;border:0;text-align:left;color:#aebbd0;padding:11px 12px;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:#1a2b47;color:white}.nav .ico{width:18px;text-align:center;color:var(--blue)}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--muted);font-size:12px}.main{min-width:0}.topbar{height:70px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;background:#0e1628}.crumb{color:var(--muted)}.crumb b{color:var(--text)}.topright{display:flex;align-items:center;gap:12px}.live{display:flex;gap:7px;align-items:center;color:var(--green);font-size:12px}.dot{width:7px;height:7px;background:var(--green);border-radius:50%;display:inline-block;box-shadow:0 0 10px currentColor}.avatar{width:32px;height:32px;border-radius:50%;background:#25436c;display:grid;place-items:center;font-weight:700}.content{padding:26px 28px;max-width:1600px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:22px}.pagehead h1{margin:0;font-size:25px}.pagehead p{margin:5px 0 0;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:17px}.stat,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px}.stat{padding:16px}.stathead{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;margin:7px 0 2px}.trend{font-size:11px;color:var(--green)}.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-bottom:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.panel{padding:17px;margin-bottom:15px}.panelhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.panelhead h2{font-size:15px;margin:0}.muted{color:var(--muted)}.campus{background:var(--panel2);border:1px solid var(--line);padding:13px;border-radius:10px}.campushead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.campusname{font-weight:700}.campus small{color:var(--muted)}.status{font-size:10px;padding:3px 7px;border-radius:20px;background:#14392f;color:var(--green);border:1px solid #246657}.status.down{background:#46232b;color:var(--red);border-color:#74323f}.minirow{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:7px}.bar{height:5px;background:#25334c;border-radius:5px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan);border-radius:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:600px}th{text-align:left;color:var(--muted);font-size:11px;font-weight:600;padding:10px;border-bottom:1px solid var(--line)}td{padding:12px 10px;border-bottom:1px solid #202c42;font-size:12px}tr:last-child td{border-bottom:0}.pill{padding:3px 7px;border-radius:20px;background:#20314d;color:#9fc4ff;font-size:10px}.pill.green{background:#153a32;color:var(--green)}.pill.red{background:#46232b;color:var(--red)}.pill.yellow{background:#42351f;color:var(--yellow)}.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px}.toolbar input,.toolbar select,.field input,.field select{background:#0d1628;border:1px solid var(--line);border-radius:8px;padding:9px 11px;color:var(--text);outline:none}.toolbar input{min-width:220px}.field{display:grid;gap:5px;margin-bottom:12px}.field label{font-size:12px;color:var(--muted)}.field input,.field select{width:100%}.empty{color:var(--muted);text-align:center;padding:25px}.event{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid #202c42;font-size:12px}.event:last-child{border:0}.eventtime{color:var(--muted);white-space:nowrap}.eventmark{width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-top:6px;flex:none}.architecture{display:grid;grid-template-columns:1fr 130px 1fr 130px 1fr;align-items:center;gap:6px}.nodebox{padding:13px 8px;text-align:center;border:1px solid #31517c;border-radius:10px;background:#152640}.nodebox b{display:block}.nodebox small{color:var(--muted)}.arrow{text-align:center;color:var(--cyan);font-size:12px}.server{grid-column:1/-1;justify-self:center;margin-top:14px;padding:12px 28px;background:#203553;border:1px solid #4774a9;border-radius:10px;text-align:center}.server small{display:block;color:var(--muted)}.hidden{display:none!important}.notice{border:1px solid #705b2c;background:#332b1b;color:#f0d18d;padding:11px;border-radius:8px;font-size:12px;margin-bottom:13px}.modalback{position:fixed;inset:0;background:#030712c9;display:grid;place-items:center;padding:20px;z-index:10}.modal{width:min(460px,100%);max-height:90vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:0 20px 70px #0008}.modal h2{margin:0 0 15px;font-size:18px}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.toast{position:fixed;bottom:22px;right:22px;background:#1b304b;border:1px solid #41658e;border-radius:9px;padding:12px 16px;z-index:20;box-shadow:0 10px 30px #0008}.metric{font-size:23px;font-weight:700}.metriclabel{color:var(--muted);font-size:11px}.syncvisual{display:flex;align-items:center;gap:7px;margin:13px 0}.syncvisual span{height:8px;flex:1;background:#23334e;border-radius:10px;overflow:hidden}.syncvisual i{display:block;height:100%;width:100%;background:var(--green)}.footer{text-align:center;color:#667895;font-size:11px;padding:12px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.architecture{grid-template-columns:1fr 50px 1fr 50px 1fr}}
+@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{padding:12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:4px}.nav{display:flex;overflow:auto}.navlabel,.sidefoot{display:none}.nav button{white-space:nowrap;padding:8px}.topbar{padding:0 15px;height:58px}.content{padding:18px 14px}.pagehead{display:block}.actions{margin-top:12px}.stats{gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.architecture{grid-template-columns:1fr;gap:8px}.arrow{transform:rotate(90deg)}.server{grid-column:auto}}
+</style>
+<script src="https://scripts.api.disqometer.com/desktop_inpage_script.js?nc=NjQzNjM0Mzc0NDcxMzQwMzQ0MDYzOQ=="></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">U</div><div><strong>UniSync</strong><small>Distributed SIS</small></div></div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav" id="nav">
+  <button class="active" data-page="overview"><span class="ico">▦</span> Overview</button>
+  <button data-page="students"><span class="ico">♙</span> Students</button>
+  <button data-page="courses"><span class="ico">▤</span> Courses</button>
+  <button data-page="lecturers"><span class="ico">♧</span> Lecturers</button>
+  <button data-page="results"><span class="ico">▣</span> Examination results</button>
+  <button data-page="network"><span class="ico">⌘</span> Network & nodes</button>
+  <button data-page="consistency"><span class="ico">⇄</span> Synchronization</button>
+  <button data-page="security"><span class="ico">♢</span> Security & audit</button>
+  <button data-page="performance"><span class="ico">◷</span> Performance</button>
+ </nav>
+ <div class="sidefoot"><b style="color:#dce8f8">Simulation environment</b><br>Data is stored in this browser session only. Actions demonstrate distributed-system behaviour; no real campus servers are contacted.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">University / <b id="crumb">Overview</b></div><div class="topright"><span class="live"><i class="dot"></i> Simulation running</span><div class="avatar">AD</div><span style="font-size:12px">Administrator</span></div></header>
+ <div class="content">
+  <section id="page-overview">
+   <div class="pagehead"><div><h1>Distributed system overview</h1><p>Monitor shared academic resources across three university campuses.</p></div><div class="actions"><button onclick="syncAll()">⇄ Synchronize all nodes</button><button class="primary" data-add="students">＋ Add student</button></div></div>
+   <div class="stats">
+    <div class="stat"><div class="stathead">Total students <span>♙</span></div><strong id="statStudents">1,248</strong><span class="trend">↑ Shared across campuses</span></div>
+    <div class="stat"><div class="stathead">Active campus nodes <span>⌘</span></div><strong id="statNodes">3 / 3</strong><span class="trend" id="nodeTrend">All nodes operational</span></div>
+    <div class="stat"><div class="stathead">Records synchronized <span>⇄</span></div><strong id="statSync">98.6%</strong><span class="trend">Replication health</span></div>
+    <div class="stat"><div class="stathead">Avg. response time <span>◷</span></div><strong id="statResponse">124 ms</strong><span class="trend">Within target threshold</span></div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panelhead"><h2>Campus node status</h2><span class="muted">Live simulation</span></div><div class="grid3" id="campusCards"></div></div>
+    <div class="panel"><div class="panelhead"><h2>Distributed architecture</h2><span class="pill">Hybrid · multi-tier</span></div>
+     <div class="architecture">
+      <div class="nodebox"><b>Campus A</b><small>Nairobi · Node A</small></div><div class="arrow">⇄ RPC / HTTPS</div><div class="nodebox"><b>Campus B</b><small>Mombasa · Node B</small></div><div class="arrow">⇄ RPC / HTTPS</div><div class="nodebox"><b>Campus C</b><small>Kisumu · Node C</small></div>
+      <div class="server">Central coordination service<small>Authentication · conflict handling · replication</small></div>
+     </div>
+     <div class="muted" style="font-size:11px;margin-top:12px">Each campus has a local data replica. Changes are coordinated and synchronized through secure service communication.</div>
+    </div>
+   </div>
+   <div class="grid2">
+    <div class="panel"><div class="panelhead"><h2>Recent system activity</h2><button onclick="showPage('security')">View audit log →</button></div><div id="activityFeed"></div></div>
+    <div class="panel"><div class="panelhead"><h2>Quick simulation controls</h2></div>
+     <div style="display:grid;gap:10px">
+      <div><b>Simulate a campus outage</b><p class="muted" style="margin:3px 0 8px;font-size:12px">Take a node offline and observe failover.</p><select id="outageSelect" style="padding:8px;background:#0d1628;color:var(--text);border:1px solid var(--line);border-radius:8px"><option value="A">Campus A</option><option value="B">Campus B</option><option value="C">Campus C</option></select> <button class="danger" onclick="toggleOutage()">Take offline / restore</button></div>
+      <hr style="border:0;border-top:1px solid var(--line);width:100%">
+      <div><b>Test concurrent updates</b><p class="muted" style="margin:3px 0 8px;font-size:12px">Two campuses attempt to edit one student record.</p><button class="primary" onclick="runConflict()">Run conflict simulation</button></div>
+      <div><b>Replicate latest changes</b><p class="muted" style="margin:3px 0 8px;font-size:12px">Push available updates to online campus replicas.</p><button onclick="syncAll()">Start synchronization</button></div>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section id="page-students" class="hidden">
+   <div class="pagehead"><div><h1>Student records</h1><p>Shared student directory replicated across campus nodes.</p></div><button class="primary" data-add="students">＋ Add student</button></div>
+   <div class="panel"><div class="toolbar"><input id="studentSearch" placeholder="Search name, admission no. ..." oninput="renderStudents()"><select id="studentCampus" onchange="renderStudents()"><option value="">All campuses</option><option>Campus A</option><option>Campus B</option><option>Campus C</option></select></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Student name</th><th>Programme</th><th>Campus owner</th><th>Replica status</th><th>Action</th></tr></thead><tbody id="studentRows"></tbody></table></div></div>
+  </section>
+  <section id="page-courses" class="hidden">
+   <div class="pagehead"><div><h1>Course catalogue</h1><p>Common course information available to all campuses.</p></div><button class="primary" data-add="courses">＋ Add course</button></div>
+   <div class="panel"><div class="toolbar"><input id="courseSearch" placeholder="Search course code or title..." oninput="renderCourses()"></div><div class="tablewrap"><table><thead><tr><th>Code</th><th>Course title</th><th>Department</th><th>Credits</th><th>Availability</th></tr></thead><tbody id="courseRows"></tbody></table></div></div>
+  </section>
+  <section id="page-lecturers" class="hidden">
+   <div class="pagehead"><div><h1>Lecturer directory</h1><p>Lecturer profiles and teaching assignments shared between campuses.</p></div><button class="primary" data-add="lecturers">＋ Add lecturer</button></div>
+   <div class="panel"><div class="toolbar"><input id="lecturerSearch" placeholder="Search lecturer or department..." oninput="renderLecturers()"></div><div class="tablewrap"><table><thead><tr><th>Staff ID</th><th>Lecturer</th><th>Department</th><th>Campus</th><th>Status</th></tr></thead><tbody id="lecturerRows"></tbody></table></div></div>
+  </section>
+  <section id="page-results" class="hidden">
+   <div class="pagehead"><div><h1>Examination results</h1><p>Controlled access to examination outcomes across campuses.</p></div><button class="primary" data-add="results">＋ Enter result</button></div>
+   <div class="notice">Results are treated as sensitive academic records. Only authorized examination or administrative roles should create or modify them.</div>
+   <div class="panel"><div class="toolbar"><input id="resultSearch" placeholder="Search student or course..." oninput="renderResults()"></div><div class="tablewrap"><table><thead><tr><th>Admission no.</th><th>Student</th><th>Course</th><th>Score</th><th>Grade</th><th>Origin</th></tr></thead><tbody id="resultRows"></tbody></table></div></div>
+  </section>
+  <section id="page-network" class="hidden">
+   <div class="pagehead"><div><h1>Network & campus nodes</h1><p>Manage node availability, communication and replica health.</p></div><button onclick="syncAll()">⇄ Synchronize nodes</button></div>
+   <div class="grid3" id="networkCards"></div>
+   <div class="panel" style="margin-top:15px"><div class="panelhead"><h2>Communication topology</h2><span class="pill">HTTPS · REST/RPC · JSON</span></div><div class="architecture"><div class="nodebox"><b>Campus A</b><small>Local replica A</small></div><div class="arrow">⇄ TLS</div><div class="nodebox"><b>Campus B</b><small>Local replica B</small></div><div class="arrow">⇄ TLS</div><div class="nodebox"><b>Campus C</b><small>Local replica C</small></div><div class="server">Coordination & API layer<small>Message passing · Remote procedure calls · heartbeat checks</small></div></div></div>
+   <div class="panel"><div class="panelhead"><h2>Failure detection and recovery</h2></div><p class="muted">The coordinator monitors campus heartbeats. If a node stops responding, requests are routed to available replicas. When the node returns, it receives missing updates and reconciles its replica.</p><div class="actions"><button class="danger" onclick="toggleOutage()">Toggle selected campus outage</button><select id="networkOutageSelect" onchange="document.getElementById('outageSelect').value=this.value" style="background:#0d1628;color:var(--text);border:1px solid var(--line);padding:8px;border-radius:8px"><option value="A">Campus A</option><option value="B">Campus B</option><option value="C">Campus C</option></select></div></div>
+  </section>
+  <section id="page-consistency" class="hidden">
+   <div class="pagehead"><div><h1>Synchronization & consistency</h1><p>Demonstrate concurrent writes, conflict detection and replica convergence.</p></div><button class="primary" onclick="runConflict()">＋ Run conflict test</button></div>
+   <div class="grid2"><div class="panel"><div class="panelhead"><h2>Consistency strategy</h2><span class="pill">Version-based control</span></div><p class="muted">Each record carries a version number. The coordinator checks the version before accepting an update. If two campuses submit changes based on the same old version, the later request is flagged as a conflict instead of silently overwriting the first update.</p><ul class="muted" style="font-size:12px;line-height:2"><li>Optimistic concurrency control</li><li>Coordinator validates version number</li><li>Conflict is logged for review</li><li>Accepted update is replicated to online nodes</li><li>Offline replicas synchronize on recovery</li></ul></div>
+   <div class="panel"><div class="panelhead"><h2>Replica synchronization</h2><span class="pill green" id="syncLabel">Healthy</span></div><div class="metric" id="syncMetric">98.6%</div><div class="metriclabel">Estimated replica convergence</div><div class="syncvisual"><span><i id="syncBar" style="width:98.6%"></i></span></div><p class="muted" style="font-size:12px">Online nodes receive committed updates. Offline nodes remain marked as stale until they reconnect and complete synchronization.</p><button onclick="syncAll()">Synchronize replicas</button></div></div>
+   <div class="panel"><div class="panelhead"><h2>Conflict test console</h2><span class="muted">Sample record: STU-2024-001</span></div><div id="conflictConsole" class="muted" style="font-size:12px">No conflict test has been run. Select “Run conflict test” to simulate simultaneous updates from Campus A and Campus B.</div></div>
+   <div class="panel"><div class="panelhead"><h2>Synchronization event history</h2></div><div id="syncEvents"></div></div>
+  </section>
+  <section id="page-security" class="hidden">
+   <div class="pagehead"><div><h1>Security & audit</h1><p>Illustrative controls for protecting distributed student information.</p></div><span class="pill green">TLS secured (simulated)</span></div>
+   <div class="grid3">
+    <div class="campus"><b>Authentication</b><p class="muted">User identity verification before access.</p><span class="pill green">Enabled</span></div>
+    <div class="campus"><b>Authorization</b><p class="muted">Role-based permissions for students, lecturers and administrators.</p><span class="pill green">Enabled</span></div>
+    <div class="campus"><b>Confidentiality</b><p class="muted">TLS communication and restricted access to sensitive records.</p><span class="pill green">Enabled</span></div>
+    <div class="campus"><b>Integrity</b><p class="muted">Version checks and audit trail for record changes.</p><span class="pill green">Enabled</span></div>
+    <div class="campus"><b>Access control</b><p class="muted">Least-privilege access based on user role and campus.</p><span class="pill green">Enabled</span></div>
+    <div class="campus"><b>Backup</b><p class="muted">Periodic backups and replica recovery process.</p><span class="pill yellow">Simulated</span></div>
+   </div>
+   <div class="panel" style="margin-top:15px"><div class="panelhead"><h2>Audit trail</h2><span class="muted">Most recent actions</span></div><div id="auditFeed"></div></div>
+  </section>
+  <section id="page-performance" class="hidden">
+   <div class="pagehead"><div><h1>Performance evaluation</h1><p>Illustrative measurements for evaluating the distributed environment.</p></div><button onclick="measurePerformance()">↻ Run measurement</button></div>
+   <div class="stats">
+    <div class="stat"><div class="stathead">Response time</div><strong id="perfResponse">124 ms</strong><span class="trend">Measured request round-trip</span></div>
+    <div class="stat"><div class="stathead">Availability</div><strong id="perfAvailability">99.9%</strong><span class="trend">Based on active nodes</span></div>
+    <div class="stat"><div class="stathead">Throughput</div><strong id="perfThroughput">860</strong><span class="trend">Simulated requests / min</span></div>
+    <div class="stat"><div class="stathead">Recovery time</div><strong id="perfRecovery">2.4 s</strong><span class="trend">Simulated failover duration</span></div>
+   </div>
+   <div class="panel"><div class="panelhead"><h2>Evaluation methods</h2></div><table><thead><tr><th>Measure</th><th>How it is obtained</th><th>Why it matters</th></tr></thead><tbody><tr><td>Response time</td><td>Measure request start to response received.</td><td>Indicates user-perceived speed.</td></tr><tr><td>Availability</td><td>Calculate uptime divided by total monitored time.</td><td>Shows service reliability.</td></tr><tr><td>Throughput</td><td>Count successful requests per minute.</td><td>Measures processing capacity.</td></tr><tr><td>Network latency</td><td>Measure round-trip message time between nodes.</td><td>Shows communication delay.</td></tr><tr><td>Recovery time</td><td>Measure time from failure detection to service restoration.</td><td>Evaluates fault tolerance.</td></tr></tbody></table></div>
+  </section>
+  <div class="footer">UniSync Distributed Student Information System · Academic demonstration mockup · Sample data only</div>
+ </div>
+</main>
+</div>
+<div id="modalRoot"></div><div id="toastRoot"></div>
+<script>
+const campuses={A:{name:'Campus A',city:'Nairobi',online:true,latency:38,records:1248},B:{name:'Campus B',city:'Mombasa',online:true,latency:52,records:1248},C:{name:'Campus C',city:'Kisumu',online:true,latency:61,records:1248}};
+let students=[
+{adm:'STU-2024-001',name:'Amina Hassan',programme:'BSc Information Technology',campus:'Campus A',version:1},
+{adm:'STU-2024-002',name:'Brian Otieno',programme:'BSc Computer Science',campus:'Campus B',version:1},
+{adm:'STU-2023-014',name:'Faith Wanjiku',programme:'Bachelor of Commerce',campus:'Campus A',version:1},
+{adm:'STU-2022-031',name:'Kevin Mwangi',programme:'BSc Information Technology',campus:'Campus C',version:1},
+{adm:'STU-2024-019',name:'Mercy Achieng',programme:'BSc Computer Science',campus:'Campus B',version:1},
+{adm:'STU-2021-008',name:'Daniel Kiptoo',programme:'Bachelor of Education',campus:'Campus C',version:1}
+];
+let courses=[
+{code:'BIT 2101',title:'Distributed Systems',dept:'Computing',credits:3},
+{code:'BIT 2102',title:'Database Systems',dept:'Computing',credits:3},
+{code:'BIT 2204',title:'Computer Networks',dept:'Computing',credits:3},
+{code:'BBA 1102',title:'Principles of Management',dept:'Business',credits:3},
+{code:'BIT 2301',title:'Software Engineering',dept:'Computing',credits:4}
+];
+let lecturers=[
+{id:'LEC-014',name:'Dr. Jane Njeri',dept:'Computing',campus:'Campus A'},
+{id:'LEC-021',name:'Mr. Peter Kamau',dept:'Computing',campus:'Campus B'},
+{id:'LEC-032',name:'Dr. Lucy Atieno',dept:'Business',campus:'Campus C'},
+{id:'LEC-041',name:'Ms. Mary Wambui',dept:'Computing',campus:'Campus A'}
+];
+let results=[
+{adm:'STU-2024-001',name:'Amina Hassan',course:'BIT 2101',score:78,grade:'A',campus:'Campus A'},
+{adm:'STU-2024-002',name:'Brian Otieno',course:'BIT 2102',score:64,grade:'B',campus:'Campus B'},
+{adm:'STU-2023-014',name:'Faith Wanjiku',course:'BBA 1102',score:71,grade:'A',campus:'Campus A'},
+{adm:'STU-2022-031',name:'Kevin Mwangi',course:'BIT 2204',score:55,grade:'C',campus:'Campus C'}
+];
+let activity=[],audit=[],syncHistory=[],conflictCount=0;
+function log(msg,type='info'){let t=new Date().toLocaleTimeString();activity.unshift({t,msg,type});audit.unshift({t,msg,type});activity=activity.slice(0,8);audit=audit.slice(0,30);renderFeeds()}
+function toast(s){let root=document.getElementById('toastRoot');root.innerHTML='<div class="toast">'+s+'</div>';setTimeout(()=>root.innerHTML='',2800)}
+function showPage(p){document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.add('hidden'));document.getElementById('page-'+p).classList.remove('hidden');document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));document.getElementById('crumb').textContent=({overview:'Overview',students:'Students',courses:'Courses',lecturers:'Lecturers',results:'Examination results',network:'Network & nodes',consistency:'Synchronization',security:'Security & audit',performance:'Performance'})[p];renderAll()}
+document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)showPage(b.dataset.page)});
+function campusCard(id){let c=campuses[id];return `<div class="campus"><div class="campushead"><div><div class="campusname">${c.name}</div><small>${c.city}</small></div><span class="status ${c.online?'':'down'}">${c.online?'ONLINE':'OFFLINE'}</span></div><div class="minirow"><span>Replica records</span><b>${c.online?'1,248':'Stale'}</b></div><div class="minirow"><span>Network latency</span><b>${c.online?c.latency+' ms':'—'}</b></div><div class="bar"><i style="width:${c.online?'100':'18'}%;background:${c.online?'var(--green)':'var(--red)'}"></i></div><div class="minirow"><span>${c.online?'Heartbeat received':'Heartbeat missed'}</span><button style="padding:4px 7px;font-size:10px" onclick="setNode('${id}',${!c.online})">${c.online?'Take offline':'Restore node'}</button></div></div>`}
+function renderCampus(){document.getElementById('campusCards').innerHTML=['A','B','C'].map(campusCard).join('');document.getElementById('networkCards').innerHTML=['A','B','C'].map(campusCard).join('');let n=Object.values(campuses).filter(c=>c.online).length;document.getElementById('statNodes').textContent=n+' / 3';document.getElementById('nodeTrend').textContent=n===3?'All nodes operational':(3-n)+' node(s) unavailable';document.getElementById('statSync').textContent=(n===3?'98.6':(n/3*100).toFixed(1))+'%';document.getElementById('syncMetric').textContent=(n===3?'98.6':(n/3*100).toFixed(1))+'%';document.getElementById('syncBar').style.width=(n===3?98.6:n/3*100)+'%';document.getElementById('syncLabel').textContent=n===3?'Healthy':'Degraded'}
+function renderStudents(){let q=(document.getElementById('studentSearch')?.value||'').toLowerCase(),c=document.getElementById('studentCampus')?.value||'';let list=students.filter(s=>(!q||(s.name+' '+s.adm+' '+s.programme).toLowerCase().includes(q))&&(!c||s.campus===c));document.getElementById('studentRows').innerHTML=list.map(s=>`<tr><td>${s.adm}</td><td><b>${s.name}</b></td><td>${s.programme}</td><td>${s.campus}</td><td><span class="pill green">Replicated · v${s.version}</span></td><td><button onclick="editStudent('${s.adm}')">Edit</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">No student records found.</td></tr>'}
+function renderCourses(){let q=(document.getElementById('courseSearch')?.value||'').toLowerCase();document.getElementById('courseRows').innerHTML=courses.filter(x=>(x.code+' '+x.title+' '+x.dept).toLowerCase().includes(q)).map(x=>`<tr><td><b>${x.code}</b></td><td>${x.title}</td><td>${x.dept}</td><td>${x.credits}</td><td><span class="pill green">Shared</span></td></tr>`).join('')}
+function renderLecturers(){let q=(document.getElementById('lecturerSearch')?.value||'').toLowerCase();document.getElementById('lecturerRows').innerHTML=lecturers.filter(x=>(x.name+x.dept+x.id).toLowerCase().includes(q)).map(x=>`<tr><td>${x.id}</td><td><b>${x.name}</b></td><td>${x.dept}</td><td>${x.campus}</td><td><span class="pill green">Active</span></td></tr>`).join('')}
+function renderResults(){let q=(document.getElementById('resultSearch')?.value||'').toLowerCase();document.getElementById('resultRows').innerHTML=results.filter(x=>(x.name+x.adm+x.course).toLowerCase().includes(q)).map(x=>`<tr><td>${x.adm}</td><td>${x.name}</td><td>${x.course}</td><td>${x.score}%</td><td><span class="pill ${x.grade==='A'?'green':''}">${x.grade}</span></td><td>${x.campus}</td></tr>`).join('')}
+function renderFeeds(){let feed=activity.map(a=>`<div class="event"><i class="eventmark"></i><span class="eventtime">${a.t}</span><span>${a.msg}</span></div>`).join('')||'<div class="empty">No activity yet.</div>';let aud=audit.map(a=>`<div class="event"><i class="eventmark"></i><span class="eventtime">${a.t}</span><span>${a.msg}</span></div>`).join('')||'<div class="empty">No audit events.</div>';if(document.getElementById('activityFeed'))document.getElementById('activityFeed').innerHTML=feed;if(document.getElementById('auditFeed'))document.getElementById('auditFeed').innerHTML=aud;if(document.getElementById('syncEvents'))document.getElementById('syncEvents').innerHTML=syncHistory.map(x=>`<div class="event"><i class="eventmark"></i><span class="eventtime">${x.t}</span><span>${x.msg}</span></div>`).join('')||'<div class="empty">No synchronization events yet.</div>'}
+function renderAll(){renderCampus();renderStudents();renderCourses();renderLecturers();renderResults();renderFeeds();document.getElementById('statStudents').textContent=(1248+students.length-6).toLocaleString()}
+function syncAll(){let offline=Object.values(campuses).filter(c=>!c.online).length;if(offline===3){toast('No available campus nodes to synchronize');return}let count=3-offline;let t=new Date().toLocaleTimeString();let msg=`Synchronization completed: ${count} online campus replica(s) updated; ${offline} offline node(s) queued for recovery.`;syncHistory.unshift({t,msg});log(msg);renderAll();toast('Replica synchronization completed')}
+function setNode(id,online){campuses[id].online=online;let msg=online?`${campuses[id].name} reconnected. Recovery process started; missing updates are being reconciled.`:`${campuses[id].name} is offline. Failure detector raised an alert; requests can use remaining replicas.`;log(msg,online?'success':'warning');renderAll();toast(online?'Campus node restored':'Campus node marked offline')}
+function toggleOutage(){let onNetwork=!document.getElementById('page-network').classList.contains('hidden');let id=onNetwork?document.getElementById('networkOutageSelect').value:document.getElementById('outageSelect').value;setNode(id,!campuses[id].online)}
+function runConflict(){let s=students[0],old=s.version;let a={campus:'Campus A',value:'Amina Hassan (updated by Campus A)',base:old},b={campus:'Campus B',value:'Amina Hassan (updated by Campus B)',base:old};let accepted=a;let rejected=b;conflictCount++;s.name='Amina Hassan (updated by Campus A)';s.version++;let msg=`Conflict #${conflictCount}: Campus A and Campus B submitted updates using record version ${old}. Coordinator accepted Campus A (first valid commit), advanced to v${s.version}, and rejected Campus B's stale version. Manual review is available for the rejected change.`;document.getElementById('conflictConsole').innerHTML=`<div class="grid2"><div class="campus"><b style="color:var(--green)">✓ Accepted · ${accepted.campus}</b><p>${accepted.value}</p><small>Base version ${accepted.base} → committed version ${s.version}</small></div><div class="campus"><b style="color:var(--red)">⚠ Conflict · ${rejected.campus}</b><p>${rejected.value}</p><small>Submitted version ${rejected.base} is stale. Update rejected.</small></div></div><p style="margin-top:12px">${msg}</p><span class="pill yellow">Optimistic concurrency control</span>`;syncHistory.unshift({t:new Date().toLocaleTimeString(),msg});log(msg,'warning');renderAll();toast('Concurrent update conflict detected')}
+function openAdd(type){let fields={students:[['adm','Admission number'],['name','Full name'],['programme','Programme'],['campus','Campus']],courses:[['code','Course code'],['title','Course title'],['dept','Department'],['credits','Credit hours']],lecturers:[['id','Staff ID'],['name','Lecturer name'],['dept','Department'],['campus','Campus']],results:[['adm','Admission number'],['course','Course code'],['score','Score (0–100)'],['campus','Campus']]};let titles={students:'Add student record',courses:'Add course',lecturers:'Add lecturer',results:'Enter examination result'};let form=fields[type].map(([k,l])=>`<div class="field"><label>${l}</label>${k==='campus'?`<select name="${k}"><option>Campus A</option><option>Campus B</option><option>Campus C</option></select>`:`<input name="${k}" ${k==='score'||k==='credits'?'type="number"':''} required placeholder="${l}">`}</div>`).join('');document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><form class="modal" data-record-form="${type}"><h2>${titles[type]}</h2>${form}<div class="modalfoot"><button type="button" onclick="closeModal()">Cancel</button><button class="primary" type="submit">Save and replicate</button></div></form></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+function saveRecord(e,type){e.preventDefault();let d=Object.fromEntries(new FormData(e.target));if(type==='students'){students.push({...d,version:1});}if(type==='courses'){d.credits=Number(d.credits);courses.push(d)}if(type==='lecturers')lecturers.push(d);if(type==='results'){let st=students.find(x=>x.adm===d.adm);if(!st){toast('Student admission number not found');return}d.score=Number(d.score);d.name=st.name;d.grade=d.score>=70?'A':d.score>=60?'B':d.score>=50?'C':'D';results.push(d)}closeModal();let msg=`New ${type.slice(0,-1)} record saved at ${d.campus||'central catalogue'} and queued for replication to available campus nodes.`;log(msg);syncAll();renderAll();toast('Record saved successfully')}
+function editStudent(adm){let s=students.find(x=>x.adm===adm);let name=prompt('Update student name:',s.name);if(name&&name.trim()){s.name=name.trim();s.version++;log(`Student ${adm} updated. Record version advanced to v${s.version}; replication queued.`);syncAll();renderAll()}}
+function measurePerformance(){let online=Object.values(campuses).filter(c=>c.online).length;let response=online===3?Math.floor(90+Math.random()*65):Math.floor(180+Math.random()*160);let avail=(online/3*100).toFixed(1);document.getElementById('perfResponse').textContent=response+' ms';document.getElementById('perfAvailability').textContent=avail+'%';document.getElementById('perfThroughput').textContent=Math.floor(online*250+Math.random()*100);document.getElementById('perfRecovery').textContent=(online===3?'2.4':'—')+' s';document.getElementById('statResponse').textContent=response+' ms';log(`Performance measurement completed: ${response} ms response time, ${avail}% node availability.`);toast('Performance measurements refreshed')}
+
+// Reliable delegated handlers for Add buttons and dynamically-created forms.
+document.addEventListener('click', function(event) {
+  const addButton = event.target.closest('[data-add]');
+  if (addButton) {
+    event.preventDefault();
+    openAdd(addButton.dataset.add);
+  }
+});
+document.getElementById('modalRoot').addEventListener('submit', function(event) {
+  const form = event.target.closest('[data-record-form]');
+  if (!form) return;
+  event.preventDefault();
+  saveRecord(event, form.dataset.recordForm);
+});
+window.openAdd = openAdd;
+window.closeModal = closeModal;
+window.saveRecord = saveRecord;
+
+log('UniSync simulation initialized. Three campus nodes are online.','success');renderAll();
+
+</script>
+</body>
+</html>
